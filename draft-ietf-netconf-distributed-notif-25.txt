@@ -6,12 +6,12 @@ NETCONF                                                          T. Zhou
 Internet-Draft                                                  G. Zheng
 Updates: 7923 (if approved)                                       Huawei
 Intended status: Standards Track                                 E. Voit
-Expires: 12 May 2027                                       Cisco Systems
+Expires: 6 June 2027                                       Cisco Systems
                                                                  T. Graf
                                                                 Swisscom
                                                              P. Francois
                                                                INSA-Lyon
-                                                         8 November 2026
+                                                         3 December 2026
 
 
       Subscription to Notifications in a Distributed Architecture
@@ -23,7 +23,8 @@ Abstract
    YANG notifications to allow metrics being published directly from
    processors on line cards to target receivers, while subscription is
    still maintained at the route processor in a distributed forwarding
-   system of a network node.
+   system of a network node.  This document updates Section 4.2.1 of
+   [RFC7923].
 
 Requirements Language
 
@@ -48,14 +49,13 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 12 May 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 
 
-
-Zhou, et al.               Expires 12 May 2027                  [Page 1]
+Zhou, et al.               Expires 6 June 2027                  [Page 1]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
 Copyright Notice
@@ -95,7 +95,7 @@ Table of Contents
    17. References  . . . . . . . . . . . . . . . . . . . . . . . . .  15
      17.1.  Normative References . . . . . . . . . . . . . . . . . .  15
      17.2.  Informative References . . . . . . . . . . . . . . . . .  16
-   Appendix A.  Examples . . . . . . . . . . . . . . . . . . . . . .  17
+   Appendix A.  Examples . . . . . . . . . . . . . . . . . . . . . .  18
    Authors' Addresses  . . . . . . . . . . . . . . . . . . . . . . .  19
 
 1.  Introduction
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Zhou, et al.               Expires 12 May 2027                  [Page 2]
+Zhou, et al.               Expires 6 June 2027                  [Page 2]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
    By streaming YANG-Push notifications from publishers to receivers,
@@ -123,11 +123,11 @@ Internet-Draft          Distributed Notifications          November 2026
    published directly from processors on line cards to target receivers
    to further increase efficiency on the routing system.
 
-   This document updates Section Section 4.2.1 of [RFC7923] by adding
-   the following paragraph: A Subscription Service MAY support the
-   ability to export from multiple software processes on a single
-   routing system and expose the information which software process
-   produced which message.
+   This document updates Section 4.2.1 of [RFC7923] by adding the
+   following paragraph: A Subscription Service MAY support the ability
+   to export from multiple software processes on a single routing system
+   and expose the information which software process produced which
+   message.
 
 2.  Terminology
 
@@ -165,9 +165,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                  [Page 3]
+Zhou, et al.               Expires 6 June 2027                  [Page 3]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
    Component Subscription: The Subscription that defines a data source
@@ -221,9 +221,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                  [Page 4]
+Zhou, et al.               Expires 6 June 2027                  [Page 4]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
 3.  Motivation and Solution Overview
@@ -277,9 +277,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                  [Page 5]
+Zhou, et al.               Expires 6 June 2027                  [Page 5]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
                 +-----------------------------------------+
@@ -333,9 +333,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                  [Page 6]
+Zhou, et al.               Expires 6 June 2027                  [Page 6]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
    Capabilities to the collector.  The Subscriber maintains the Network
@@ -389,9 +389,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                  [Page 7]
+Zhou, et al.               Expires 6 June 2027                  [Page 7]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
    *  notify changes related to the existing subscriptions to the
@@ -445,9 +445,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                  [Page 8]
+Zhou, et al.               Expires 6 June 2027                  [Page 8]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
    From the Receivers perspective, all Publisher Agents can share the
@@ -458,9 +458,10 @@ Internet-Draft          Distributed Notifications          November 2026
    [I-D.ietf-netconf-udp-notif] the same Layer 4 source port number for
    data export can be used.  For connection-based data transport such as
    HTTPS based transport [I-D.ietf-netconf-https-notif], each Publisher
-   Agent MUST be able to maintain a transport session state to its
-   Receivers, and therefore requires a dedicated, dynamically assigned
-   Layer 4 source port per software process.
+   Agent MUST be able to maintain distinct transport session states to
+   its Receivers, and therefore requires a dedicated, dynamically
+   assigned Layer 4 source port per software process, in whatever form
+   the configured transport uses.
 
    The specific configuration on transports is described in the
    respective documents.
@@ -497,15 +498,15 @@ Internet-Draft          Distributed Notifications          November 2026
        reference
          "RFC 8639: Subscription to YANG Notifications";
      }
-     import ietf-yang-push {
 
 
 
-Zhou, et al.               Expires 12 May 2027                  [Page 9]
+Zhou, et al.               Expires 6 June 2027                  [Page 9]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
+     import ietf-yang-push {
        prefix yp;
        reference
          "RFC 8641: Subscription to YANG Notifications for Datastore
@@ -553,15 +554,15 @@ Internet-Draft          Distributed Notifications          November 2026
      revision 2026-10-04 {
        description
          "Initial version";
-       reference
 
 
 
-Zhou, et al.               Expires 12 May 2027                 [Page 10]
+Zhou, et al.               Expires 6 June 2027                 [Page 10]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
+       reference
          "RFC XXXX: Subscription to Notifications in a Distributed
           Architecture";
      }
@@ -612,10 +613,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-
-Zhou, et al.               Expires 12 May 2027                 [Page 11]
+Zhou, et al.               Expires 6 June 2027                 [Page 11]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
      augment "/sn:subscription-modified" {
@@ -669,9 +669,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                 [Page 12]
+Zhou, et al.               Expires 6 June 2027                 [Page 12]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
       Reference: RFC XXXX
@@ -713,7 +713,7 @@ Internet-Draft          Distributed Notifications          November 2026
    loss per message and publishing process can be calculated.
 
    If used with UDP-based Transport for Configured Subscriptions,
-   Section 5 and 7 of [I-D.ietf-netconf-udp-notif]provides guidance on
+   Section 5 and 7 of [I-D.ietf-netconf-udp-notif]provide guidance on
    topics including: security considerations, congestion control,
    message size, and applicability of the UDP-Notif mechanism.
 
@@ -725,9 +725,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                 [Page 13]
+Zhou, et al.               Expires 6 June 2027                 [Page 13]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
    The 'ietf-distributed-notif' YANG module defines a data model that is
@@ -781,9 +781,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                 [Page 14]
+Zhou, et al.               Expires 6 June 2027                 [Page 14]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
    Security Considerations defined in [RFC8639] do also apply for this
@@ -837,15 +837,10 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                 [Page 15]
+Zhou, et al.               Expires 6 June 2027                 [Page 15]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
-
-   [RFC7923]  Voit, E., Clemm, A., and A. Gonzalez Prieto, "Requirements
-              for Subscription to YANG Datastores", RFC 7923,
-              DOI 10.17487/RFC7923, June 2016,
-              <https://www.rfc-editor.org/info/rfc7923>.
 
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
@@ -893,9 +888,14 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                 [Page 16]
+
+
+
+
+
+Zhou, et al.               Expires 6 June 2027                 [Page 16]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
    [I-D.ietf-netconf-notif-envelope]
@@ -910,9 +910,9 @@ Internet-Draft          Distributed Notifications          November 2026
               Feng, A. H., Francois, P., Zhou, T., Graf, T., and P.
               Lucente, "UDP-based Transport for Configured
               Subscriptions", Work in Progress, Internet-Draft, draft-
-              ietf-netconf-udp-notif-26, 29 July 2026,
+              ietf-netconf-udp-notif-27, 17 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-netconf-
-              udp-notif-26>.
+              udp-notif-27>.
 
    [RFC6241]  Enns, R., Ed., Bjorklund, M., Ed., Schoenwaelder, J., Ed.,
               and A. Bierman, Ed., "Network Configuration Protocol
@@ -922,6 +922,11 @@ Internet-Draft          Distributed Notifications          November 2026
    [RFC6242]  Wasserman, M., "Using the NETCONF Protocol over Secure
               Shell (SSH)", RFC 6242, DOI 10.17487/RFC6242, June 2011,
               <https://www.rfc-editor.org/info/rfc6242>.
+
+   [RFC7923]  Voit, E., Clemm, A., and A. Gonzalez Prieto, "Requirements
+              for Subscription to YANG Datastores", RFC 7923,
+              DOI 10.17487/RFC7923, June 2016,
+              <https://www.rfc-editor.org/info/rfc7923>.
 
    [RFC8040]  Bierman, A., Bjorklund, M., and K. Watsen, "RESTCONF
               Protocol", RFC 8040, DOI 10.17487/RFC8040, January 2017,
@@ -941,18 +946,17 @@ Internet-Draft          Distributed Notifications          November 2026
               Data Models", BCP 216, RFC 9907, DOI 10.17487/RFC9907,
               March 2026, <https://www.rfc-editor.org/info/rfc9907>.
 
+
+
+
+Zhou, et al.               Expires 6 June 2027                 [Page 17]
+
+Internet-Draft          Distributed Notifications          December 2026
+
+
 Appendix A.  Examples
 
    This appendix is non-normative.
-
-
-
-
-
-Zhou, et al.               Expires 12 May 2027                 [Page 17]
-
-Internet-Draft          Distributed Notifications          November 2026
-
 
    Figure 3 shows a typical configured subscription to the Network Node
    with distributed data export capability.  Subscription request has
@@ -1001,13 +1005,9 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-
-
-
-
-Zhou, et al.               Expires 12 May 2027                 [Page 18]
+Zhou, et al.               Expires 6 June 2027                 [Page 18]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
  <notification xmlns="urn:ietf:params:xml:ns:netconf:notification:1.0">
@@ -1061,9 +1061,9 @@ Authors' Addresses
 
 
 
-Zhou, et al.               Expires 12 May 2027                 [Page 19]
+Zhou, et al.               Expires 6 June 2027                 [Page 19]
 
-Internet-Draft          Distributed Notifications          November 2026
+Internet-Draft          Distributed Notifications          December 2026
 
 
    Guangying Zheng
@@ -1117,4 +1117,4 @@ Internet-Draft          Distributed Notifications          November 2026
 
 
 
-Zhou, et al.               Expires 12 May 2027                 [Page 20]
+Zhou, et al.               Expires 6 June 2027                 [Page 20]

@@ -132,7 +132,7 @@
       </address>
     </author>
 
-    <date day="08" month="November"/>
+    <date day="03" month="December"/>
 
     <workgroup>NETCONF</workgroup>
 
@@ -141,7 +141,9 @@
 			to YANG notifications to allow metrics being published directly
 			from processors on line cards to target receivers, while
 			subscription is still maintained at the route processor in a
-			distributed forwarding system of a network node.
+			distributed forwarding system of a network node. This document
+			updates <xref section="4.2.1" sectionFormat="of"
+			target="RFC7923"/>.
 </t>
     </abstract>
 
@@ -173,12 +175,11 @@
       to target receivers to further increase efficiency on the routing
       system.</t>
 
-      <t>This document updates Section <xref section="4.2.1"
-			sectionFormat="of" target="RFC7923"/> by adding the following
-			paragraph: A Subscription Service MAY support the ability to
-			export from multiple software processes on a single routing system
-			and expose the information which software process produced which 
-			message.</t>
+      <t>This document updates <xref section="4.2.1" sectionFormat="of"
+			target="RFC7923"/> by adding the following paragraph: A
+			Subscription Service MAY support the ability to export from
+			multiple software processes on a single routing system and expose
+			the information which software process produced which message.</t>
     </section>
 
     <section title="Terminology">
@@ -470,9 +471,10 @@
 			connection-based data transport such as <xref
       target="I-D.ietf-netconf-https-notif">HTTPS based
       transport</xref>, each Publisher Agent MUST be able to maintain
-      a transport session state to its Receivers, and therefore
+      distinct transport session states to its Receivers, and therefore
 			requires a dedicated, dynamically assigned Layer 4 source port per
-			software process.</t>
+			software process, in whatever form the configured transport uses.
+			</t>
 
       <t>The specific configuration on transports is described in the
       respective documents.</t>
@@ -710,7 +712,7 @@ module ietf-distributed-notif {
 
       <t>If used with UDP-based Transport for Configured Subscriptions,
 			Section 5 and 7 of <xref sectionFormat="of"
-			target="I-D.ietf-netconf-udp-notif"/>provides guidance on topics
+			target="I-D.ietf-netconf-udp-notif"/>provide guidance on topics
 			including: security considerations, congestion control, message
 			size, and applicability of the UDP-Notif mechanism.</t>
     </section>
@@ -803,8 +805,6 @@ module ietf-distributed-notif {
 
       <?rfc include="https://xml.resource.org/public/rfc/bibxml/reference.RFC.6020.xml"?>
 
-      <?rfc include="https://xml.resource.org/public/rfc/bibxml/reference.RFC.7923.xml"?>
-
       <?rfc include="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8341.xml"?>
 
       <?rfc include="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8342.xml"?>
@@ -824,6 +824,8 @@ module ietf-distributed-notif {
       <?rfc include="https://xml.resource.org/public/rfc/bibxml/reference.RFC.6241.xml"?>
 
       <?rfc include="https://xml.resource.org/public/rfc/bibxml/reference.RFC.6242.xml"?>
+
+      <?rfc include="https://xml.resource.org/public/rfc/bibxml/reference.RFC.7923.xml"?>
 
       <?rfc include="https://xml.resource.org/public/rfc/bibxml/reference.RFC.8040.xml"?>
 
