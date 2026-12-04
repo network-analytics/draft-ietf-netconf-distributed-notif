@@ -427,7 +427,7 @@ Internet-Draft          Distributed Notifications          December 2026
 
 7.  Subscription State Change Notifications
 
-   All Section 2.7 of subscription state change notifications [RFC8639]
+   All subscription state change notifications Section 2.7 of [RFC8639]
    MUST be sent to the Receivers by the Publisher Parent.  Changes in
    the subscription decomposition resulting in a new list of Publisher
    Agents are advertised with "subscription-modified" notifications.  A

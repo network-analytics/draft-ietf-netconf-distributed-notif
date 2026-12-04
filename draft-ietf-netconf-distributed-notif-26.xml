@@ -443,15 +443,15 @@
     </section>
 
     <section title="Subscription State Change Notifications">
-      <t>All <xref section="2.7" sectionFormat="of" target="RFC8639">
-		subscription state change notifications</xref> MUST be sent to the
-		Receivers by the Publisher Parent. Changes in the subscription
-		decomposition resulting in a new list of Publisher Agents are
-		advertised with "subscription-modified" notifications.  A Publisher
-		Agent does not send records for a subscription before the Publisher
-		Parent has sent the "subscription-started" or
-		"subscription-modified" notification that lists its Message
-		Publisher ID.</t>
+      <t>All subscription state change notifications <xref section="2.7"
+			sectionFormat="of" target="RFC8639"/> MUST be sent to the
+      Receivers by the Publisher Parent. Changes in the subscription
+			decomposition resulting in a new list of Publisher Agents are 
+			advertised with "subscription-modified" notifications. A Publisher
+		  Agent does not send records for a subscription before the
+			Publisher Parent has sent the "subscription-started" or
+		  "subscription-modified" notification that lists its Message
+			Publisher ID.</t>
     </section>
 
     <section title="Publisher Configurations">
